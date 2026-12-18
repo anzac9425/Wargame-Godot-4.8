@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://tea0n0kyq4uy"]
+
+[ext_resource type="Script" uid="uid://cs385ohkdcyvq" path="res://scenes/game_root/game_root.gd" id="1_5vixu"]
+
+[node name="GameRoot" type="Node2D" unique_id=419068948]
+script = ExtResource("1_5vixu")
+
+[node name="ActiveScene" type="Node2D" parent="." unique_id=257993734]
