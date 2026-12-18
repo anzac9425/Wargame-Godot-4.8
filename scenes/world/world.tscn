@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://dtkob15n8f4vl"]
 
 [ext_resource type="Script" uid="uid://b6ydyva7khogw" path="res://scenes/world/world.gd" id="1_dphjl"]
+[ext_resource type="Resource" uid="uid://djdekwpxenceb" path="res://data/map/_template/map_data.tres" id="2_bq33v"]
 [ext_resource type="Script" uid="uid://dn2xyenlg107" path="res://scenes/world/camera_2d.gd" id="2_sl2e5"]
+[ext_resource type="Script" uid="uid://755pttrx01et" path="res://data/faction/faction_data.gd" id="3_j2gmx"]
+[ext_resource type="Resource" uid="uid://bqm2c8y6ga0ca" path="res://data/faction/_template/faction_data.tres" id="4_1yooq"]
+[ext_resource type="Script" uid="uid://m2t7y461joe3" path="res://data/unit/unit_data.gd" id="5_gb53w"]
+[ext_resource type="Resource" uid="uid://cqdqyl8eu610n" path="res://data/unit/_template/unit_data.tres" id="6_5qq27"]
 
 [node name="World" type="Node2D" unique_id=1463529216]
 script = ExtResource("1_dphjl")
+map_data = ExtResource("2_bq33v")
+faction_datas = Array[ExtResource("3_j2gmx")]([ExtResource("4_1yooq")])
+unit_datas = Array[ExtResource("5_gb53w")]([ExtResource("6_5qq27")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1598938964]
 script = ExtResource("2_sl2e5")

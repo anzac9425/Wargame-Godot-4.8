@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FactionData" format=3 uid="uid://bqm2c8y6ga0ca"]
+
+[ext_resource type="Script" uid="uid://755pttrx01et" path="res://data/faction/faction_data.gd" id="1_sp83r"]
+
+[resource]
+script = ExtResource("1_sp83r")
+name = "_template"
+color = Color(0.7148413, 0.02454317, 0.4949258, 1)
+metadata/_custom_type_script = "uid://755pttrx01et"

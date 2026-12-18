@@ -24,9 +24,6 @@ const TERRAIN_COLORS: Dictionary = {
 
 
 func _ready() -> void:
-	if map_data == null:
-		map_data = _make_test_map()
-	
 	rebuild()
 
 
@@ -48,18 +45,10 @@ func rebuild() -> void:
 			var axial: Vector2i = Vector2i(q, r)
 			var id: int = map_data.axial_to_id(axial)
 			
-			mm.set_instance_transform_2d(id, Transform2D(0.0, _axial_to_pixel(axial)))
+			mm.set_instance_transform_2d(id, Transform2D(0.0, Layout.axial_to_pixel(axial)))
 			mm.set_instance_color(id, TERRAIN_COLORS.get(map_data.terrains[id], Color.MAGENTA))
 
 	multimesh = mm
-
-
-# pointy-top axial -> pixel
-func _axial_to_pixel(axial: Vector2i) -> Vector2:
-	return Vector2(
-		HEX_SIZE * sqrt(3.0) * (axial.x + axial.y * 0.5),
-		HEX_SIZE * 1.5 * axial.y
-	)
 
 
 func _make_hex_mesh() -> ArrayMesh:
@@ -88,15 +77,3 @@ func _make_hex_mesh() -> ArrayMesh:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	
 	return mesh
-
-
-func _make_test_map() -> MapData:
-	var data: MapData = MapData.new()
-	
-	data.width = 20
-	data.height = 12
-	
-	for i in data.width * data.height:
-		data.terrains[i] = randi() % 6
-	
-	return data

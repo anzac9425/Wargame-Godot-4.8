@@ -18,7 +18,7 @@ func _init(data: MapData) -> void:
 		for y in range(height):
 			var axial: Vector2i = (Vector2i(x, y))
 			
-			if !map_data.is_reachable(axial):
+			if !map_data.is_valid(axial):
 				continue
 			
 			astar.add_point(axial_to_id(axial), axial)
@@ -27,13 +27,13 @@ func _init(data: MapData) -> void:
 		for y in range(height):
 			var axial: Vector2i = (Vector2i(x, y))
 			
-			if !map_data.is_reachable(axial):
+			if !map_data.is_valid(axial):
 				continue
 			
 			for direction in map_data.DIRECTIONS:
 				var neighbor: Vector2i = axial + direction
 				
-				if !map_data.is_reachable(neighbor):
+				if !map_data.is_valid(neighbor):
 					continue
 				
 				astar.connect_points(axial_to_id(axial), axial_to_id(neighbor), false)
@@ -51,7 +51,7 @@ func id_to_axial(id: int) -> Vector2i:
 func find_path(start: Vector2i, end: Vector2i) -> Array[Vector2i]:
 	var result: Array[Vector2i]
 	
-	if !map_data.is_reachable(start) or map_data.is_reachable(end):
+	if !map_data.is_valid(start) or map_data.is_valid(end):
 		return result
 	
 	for id in astar.get_id_path(axial_to_id(start), axial_to_id(end)):

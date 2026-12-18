@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://cqdqyl8eu610n"]
+
+[ext_resource type="Script" uid="uid://m2t7y461joe3" path="res://data/unit/unit_data.gd" id="1_yy10g"]
+
+[resource]
+script = ExtResource("1_yy10g")
+name = "_template"
+echelon = 1
+is_hq = true
+attack = 4
+defense = 2
+movement_point = 4
+attack_range = 1
+metadata/_custom_type_script = "uid://m2t7y461joe3"
